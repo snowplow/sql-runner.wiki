@@ -4,7 +4,7 @@ Run playbooks of SQL scripts in series and parallel on Amazon Redshift and Postg
 
 Used with **[Snowplow] [snowplow]** for scheduled SQL-based transformations of event stream data.
 
-# For analysts, data scientists and data engineers
+# For analysts and data scientists
 
 Analysts, data scientists (and some data engineers) are the end users of SQL Runner: you want to use SQL Runner to script ETL or data modeling pipelines in SQL.
 
