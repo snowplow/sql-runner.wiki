@@ -6,7 +6,7 @@ Used with **[Snowplow] [snowplow]** for scheduled SQL-based transformations of e
 
 # For analysts and data scientists
 
-Analysts, data scientists (and some data engineers) are the end users of SQL Runner: you want to use SQL Runner to script ETL or data modeling pipelines in SQL.
+Analysts and data scientists (and some data engineers) are the end users of SQL Runner: you want to use SQL Runner to script ETL or data modeling pipelines in SQL.
 
 * [**GUIDE FOR ANALYSTS**](Guide-for-analysts)
 
