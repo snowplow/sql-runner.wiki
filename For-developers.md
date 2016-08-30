@@ -33,3 +33,8 @@ Assuming **[Travis] [travis]** is green and versions updated:
 ```
 
 This will build an individual artifact for Windows, OSX and Linux all in 64 bit.  All artifacts are stored in the `dist/` directory.
+
+[vagrant-install]: http://docs.vagrantup.com/v2/installation/index.html
+[virtualbox-install]: https://www.virtualbox.org/wiki/Downloads
+
+[travis]: https://travis-ci.org/snowplow/sql-runner
