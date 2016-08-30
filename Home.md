@@ -4,137 +4,22 @@ Run playbooks of SQL scripts in series and parallel on Amazon Redshift and Postg
 
 Used with **[Snowplow] [snowplow]** for scheduled SQL-based transformations of event stream data.
 
-## User Quickstart
+# For analysts and data scientists
 
-Assuming you are running on **64bit Linux**:
+Analysts and data scientists (and some data engineers) are the end users of SQL Runner: you want to use SQL Runner to script ETL or data modeling pipelines in SQL.
 
-```bash
-> wget http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.1.0_linux_amd64.zip
-> unzip sql_runner_0.1.0_linux_amd64.zip
-> ./sql-runner -usage
-```
+* [**GUIDE FOR ANALYSTS**](Guide-for-analysts)
 
-See the [User Guide](#user_quide) section below for more.
+# For devops and systems administrators
 
-<a name="user_guide" />
-## User guide
+If you are reading this, chances are that you are setting up SQL Runner for your company, or maintaining/upgrading an existing installation.
 
-### CLI Arguments
+* [**GUIDE FOR DEVOPS**](Guide-for-devops)
 
-There are several command line arguments that can be used:
+# For developers
 
-* `-playbook` : This is a required argument and should point to the playbook you wish to run.
-* `-fromStep` : Optional argument which will allow you to start the sql-runner from any step in your playbook.
-* `-sqlroot`  : Optional argument to change where we look for the sql statements to run, defaults to the directory of your playbook.
-* `-var`      : Optional argument which allows you to pass a dictionary of key-value pairs which will be used to flesh out your templates.
-* `-consul`   : Optional argument which allows you to fetch playbooks and SQL files from a Consul server.
-* `-dryRun`   : Optional argument which allows you to run through your playbook without executing any SQL against your target(s)
+We welcome contributions to SQL Runner! For developers looking to hack on Sauna (possibly adding a new integration?), this guide is for you.
 
-#### More on Consul
-
-Using the `-consul` argument results in the following changes:
-
-* The `-playbook` argument becomes the key that is used to look for the playbook in Consul.
-* The `-sqlroot` argument also becomes a key argument for Consul.
-
-If you pass in the default:
-
-* `./sql-runner -consul "localhost:8500" -playbook "sql-runner/playbook/1"`
-
-This results in:
-
-* Looking for your playbook file at this key `sql-runner/playbook/1`
-* Expecting all your SQL file keys to begin with `sql-runner/playbook/<SQL path from playbook>`
-
-However as the key here can be used as a both a data and folder node we have added a new sqlroot option:
-
-* `./sql-runner -consul "localhost:8500" -playbook "sql-runner/playbook/1" -sqlroot PLAYBOOK_CHILD`
-
-This results in:
-
-* Looking for your playbook file at this key `sql-runner/playbook/1`
-* Expecting all your SQL file keys to begin with `sql-runner/playbook/1/<SQL path from playbook>`
-  - The data node is used as a folder node as well.
-
-### Playbooks
-
-A playbook consists of one of more _steps_, each of which consists of one or more _queries_. Steps are run in series, queries are run in parallel within the step. 
-
-Each query contains the path to a _query file_. See [Query files](#query_files) for details.
-
-All steps are applied against all _targets_. All targets are processed in parallel.
-
-In the following example, `a.sql`, `b.sql` and `c.sql` are run in parallel.
-
-```
-:steps:
-  - :name: "Run a,b and c in parallel"
-    :queries:
-      - :name: a
-        :file: a.sql
-      - :name: b
-        :file: b.sql
-      - :name: c
-        :file: c.sql
-```
-
-By contrast, in the example below, the three SQL files are executed in sequence.
-
-```
-:steps:
-  - :name: "Run a..."
-    :queries:
-      - :name: a
-        :file: a.sql
-  - :name: "...then run b..."
-    :queries:
-      - :name: b
-        :file: b.sql
-  - :name: "...then run c..."
-    :queries:
-      - :name: c
-        :file: c.sql
-```
-
-For the playbook template see: [config/config.yml.sample] [example-config]
-
-<a name="query_files" />
-### Query files
-
-A query file contains one or more SQL statements. These are executed "raw" (i.e. not in a transaction) in series by SQL Runner. 
-
-If the query file is flagged as a _template_ in the playbook, then the file is pre-processed as a template before being executed. See [Templates](#templates) for details
-
-<a name="templates" />
-### Templates
-
-Templates are run through Golang's [text template processor] [go-text-template]. The template processor can access all _variables_ defined in the playbook.
-
-The following custom functions are also supported:
-
-* `nowWithFormat [timeFormat]`: where `timeFormat` is a valid Golang [time format] [go-time-format]
-* `systemEnv "ENV_VAR"`: where `ENV_VAR` is a key for a valid environment variable
-* `awsEnvCredentials`: supports passing credentials through environment variables, such as `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`
-* `awsProfileCredentials`: supports getting credentials from a credentials file, also used by boto/awscli
-* `awsEC2RoleCredentials`: supports getting role-based credentials, i.e. getting the automatically generated credentials in EC2 instances
-* `awsChainCredentials`: tries to get credentials from each of the three methods above in order, using the first one returned
-
->**Note**: All AWS functions output strings in the Redshift credentials format (`CREDENTIALS 'aws_access_key_id=%s;aws_secret_access_key=%s'`).
-
-For an example query file using templating see: [integration-tests/postgres-sql/good/3.sql] [example-query]
-
-### Failure modes
-
-If a statement fails in a query file, the query will terminate and report failure.
-
-If a query fails, its sibling queries will continue running, but no further steps will run.
-
-Failures in one target do not affect other targets in any way.
-
-[example-config]: https://raw.githubusercontent.com/snowplow/sql-runner/master/config/config.yml.sample
-[example-query]: https://raw.githubusercontent.com/snowplow/sql-runner/master/integration-tests/postgres-sql/good/3.sql
-
-[go-text-template]: http://golang.org/pkg/text/template/
-[go-time-format]: http://golang.org/pkg/time/#Time.Format
+* [**GUIDE FOR DEVELOPERS**](Guide-for-developers)
 
 [snowplow]: https://github.com/snowplow/snowplow
