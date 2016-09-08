@@ -14,14 +14,20 @@ guest> godep go build
 
 Assuming [Building](#building) complete:
 
+1. Edit your `pg_hba.conf` file:
+  - `guest> sudo sed -i -re 's/^local\s*all\s*postgres\s*peer/local all postgres trust/' /etc/postgresql/9.4/main/pg_hba.conf`
+2. Restart Postgresql:
+  - `guest> sudo service postgresql restart`
+3. Set an empty password:
+  - `guest> psql -c "alter role postgres password '';" -U postgres`
+4. Create required tables:
+  - `guest> psql -c "create database sql_runner_tests_1;" -U postgres`
+  - `guest> psql -c "create database sql_runner_tests_2;" -U postgres`
+
+You can now run an integration test:
+
 ```
-guest> sudo -u postgres psql
-psql# \password
-psql# Enter password: postgres
-psql# \q
-guest> psql -c 'create database sql_runner_tests_1' -U postgres
-guest> psql -c 'create database sql_runner_tests_2' -U postgres
-guest> ./sql-runner -playbook ./integration-tests/good-postgres.yml -var test_date=`date "+%Y_%m_%d"`
+guest> ./sql-runner -playbook ./integration/resources/good-postgres.yml -var test_date=`date "+%Y_%m_%d"`
 ```
 
 ### Publishing
