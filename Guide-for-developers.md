@@ -27,13 +27,7 @@ Assuming [Building](#building) complete:
 
 ### Publishing
 
-Assuming **[Travis] [travis]** is green and versions updated:
-
-```bash
- host> vagrant push
-```
-
-This will build an individual artifact for Windows, OSX and Linux all in 64 bit.  All artifacts are stored in the `dist/` directory.
+This is handled through CI/CD on Travis.
 
 [vagrant-install]: http://docs.vagrantup.com/v2/installation/index.html
 [virtualbox-install]: https://www.virtualbox.org/wiki/Downloads
