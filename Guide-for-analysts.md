@@ -23,6 +23,11 @@ There are several command line arguments that can be used:
 * `-var`      : Optional argument which allows you to pass a dictionary of key-value pairs which will be used to flesh out your templates.
 * `-consul`   : Optional argument which allows you to fetch playbooks and SQL files from a Consul server.
 * `-dryRun`   : Optional argument which allows you to run through your playbook without executing any SQL against your target(s)
+* `-runQuery` : Optional argument which allows you to run an individual query in the playbook and nothing else
+* `-lock`     : Optional argument to create a lock on local or Consul to prevent concurrent runs; persists on failure
+* `-softLock` : Same as the above but will not persist on failure
+* `-checkLock` : Allows you to check whether a lock is present
+* `-deleteLock` : Allows you to delete a lock if present
 
 #### More on Consul
 
@@ -30,6 +35,10 @@ Using the `-consul` argument results in the following changes:
 
 * The `-playbook` argument becomes the key that is used to look for the playbook in Consul.
 * The `-sqlroot` argument also becomes a key argument for Consul.
+* The `-lock` argument creates a lock as a Consul key value pair
+* The `-softLock` argument creates a lock as a Consul key value pair
+* The `-checkLock` argument searches in Consul for a lock
+* The `-deleteLock` argument searches in Consul for a lock
 
 If you pass in the default:
 
