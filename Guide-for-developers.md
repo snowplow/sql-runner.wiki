@@ -7,7 +7,7 @@ Assuming git, **[Vagrant] [vagrant-install]** and **[VirtualBox] [virtualbox-ins
  host> cd sql-runner
  host> vagrant up && vagrant ssh
 guest> cd /opt/gopath/src/github.com/snowplow/sql-runner
-guest> godep go build
+guest> godep go build -o sql-runner ./sql_runner/
 ```
 
 ### Testing
