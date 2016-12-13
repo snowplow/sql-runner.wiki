@@ -126,7 +126,7 @@ If a query fails, its sibling queries will continue running, but no further step
 Failures in one target do not affect other targets in any way.
 
 [example-config]: https://raw.githubusercontent.com/snowplow/sql-runner/master/config/config.yml.sample
-[example-query]: https://raw.githubusercontent.com/snowplow/sql-runner/master/integration-tests/postgres-sql/good/3.sql
+[example-query]: https://raw.githubusercontent.com/snowplow/sql-runner/master/integration/resources/postgres-sql/good/3.sql
 
 [go-text-template]: http://golang.org/pkg/text/template/
 [go-time-format]: http://golang.org/pkg/time/#Time.Format
