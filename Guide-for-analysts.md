@@ -115,7 +115,7 @@ The following custom functions are also supported:
 
 >**Note**: All AWS functions output strings in the Redshift credentials format (`CREDENTIALS 'aws_access_key_id=%s;aws_secret_access_key=%s'`).
 
-For an example query file using templating see: [integration-tests/postgres-sql/good/3.sql] [example-query]
+For an example query file using templating see: [integration/resources/postgres-sql/good/3.sql] [example-query]
 
 ### Failure modes
 
