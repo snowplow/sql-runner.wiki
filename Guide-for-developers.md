@@ -14,21 +14,16 @@ guest> godep go build -o sql-runner ./sql_runner/
 
 Assuming [Building](#building) complete:
 
-1. Edit your `pg_hba.conf` file:
-  - `guest> sudo sed -i -re 's/^local\s*all\s*postgres\s*peer/local all postgres trust/' /etc/postgresql/9.4/main/pg_hba.conf`
-2. Restart Postgresql:
-  - `guest> sudo service postgresql restart`
-3. Set an empty password:
-  - `guest> psql -c "alter role postgres password '';" -U postgres`
-4. Create required tables:
-  - `guest> psql -c "create database sql_runner_tests_1;" -U postgres`
-  - `guest> psql -c "create database sql_runner_tests_2;" -U postgres`
-
-You can now run an integration test:
-
-```
-guest> ./sql-runner -playbook ./integration/resources/good-postgres.yml -var test_date=`date "+%Y_%m_%d"`
-```
+1. Set the root dir of the project as an environment variable.  If you are building out of Vagrant:
+  - `export TRAVIS_BUILD_DIR=/vagrant`
+2. Run the setup script for local development:
+  - `./integration/setup_local.sh`
+3. Run the project test suite:
+  - `godep go test ./sql_runner/`
+4. Build SQL Runner:
+  - `godep go build -o sql-runner ./sql_runner/`
+5. Run the integration test suite:
+  - `./integration/run_tests.sh`
 
 ### Publishing
 
