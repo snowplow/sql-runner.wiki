@@ -111,10 +111,10 @@ If the query file is flagged as a _template_ in the playbook, then the file is p
 Note: If your query is a template that requires pre-processing, you must add `template: true` to the query definition in the playbook yml file, see below for example
 
 ```
-:name: "Web Page Context"
+:name: "Run a.."
     :queries:
-      - :name: "Web Page Context"
-        :file: web-model/01-page-views/00-web-page-context.sql
+      - :name: a
+        :file: a.sql
         :template: true
 ```
 
