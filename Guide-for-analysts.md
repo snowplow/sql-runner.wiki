@@ -108,6 +108,16 @@ A query file contains one or more SQL statements. These are executed "raw" (i.e.
 
 If the query file is flagged as a _template_ in the playbook, then the file is pre-processed as a template before being executed. See [Templates](#templates) for details
 
+Note: If your query is a template that requires pre-processing, you must add `template: true` to the query definition in the playbook yml file, see below for example
+
+```
+:name: "Web Page Context"
+    :queries:
+      - :name: "Web Page Context"
+        :file: web-model/01-page-views/00-web-page-context.sql
+        :template: true
+```
+
 <a name="templates" />
 ### Templates
 
