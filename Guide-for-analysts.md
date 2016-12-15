@@ -1,11 +1,18 @@
 ## User Quickstart
 
-Assuming you are running on **64bit Linux**:
+Assuming you are running on **64bit**:
 
 ```bash
-> wget http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.5.0_linux_amd64.zip
-> unzip sql_runner_0.5.0_linux_amd64.zip
-> ./sql-runner -usage
+# Linux
+$host wget http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.5.0_linux_amd64.zip
+$host unzip sql_runner_0.5.0_linux_amd64.zip
+
+# Windows
+C:\> Invoke-WebRequest -OutFile sql_runner_0.5.0_windows_amd64.zip http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.5.0_windows_amd64.zip
+
+# macOS
+$host wget http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.5.0_darwin_amd64.zip
+$host unzip sql_runner_0.5.0_darwin_amd64.zip
 ```
 
 See the [User Guide](#user_quide) section below for more.
