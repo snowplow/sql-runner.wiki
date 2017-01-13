@@ -3,19 +3,19 @@
 
 SQL Runner is a zero-dependency binary and can be found at the following locations:
 
-* Linux: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.5.1_linux_amd64.zip
-* Windows: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.5.1_windows_amd64.zip
-* macOS: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.5.1_darwin_amd64.zip
+* Linux: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.5.2_linux_amd64.zip
+* Windows: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.5.2_windows_amd64.zip
+* macOS: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.5.2_darwin_amd64.zip
 
 Once downloaded, unzip it (Linux for example):
 
-`$ unzip sql_runner_0.5.1_linux_amd64.zip`
+`$ unzip sql_runner_0.5.2_linux_amd64.zip`
 
 Run it like so:
 
 ```
 ./sql-runner -help
-sql-runner version: 0.5.1
+sql-runner version: 0.5.2
 Run playbooks of SQL scripts in series and parallel on Redshift and Postgres
 Usage:
   -checkLock string
