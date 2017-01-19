@@ -18,7 +18,7 @@ If you are reading this, chances are that you are setting up SQL Runner for your
 
 # For developers
 
-We welcome contributions to SQL Runner! For developers looking to hack on Sauna (possibly adding a new integration?), this guide is for you.
+We welcome contributions to SQL Runner! For developers looking to hack on SQL Runner, this guide is for you.
 
 * [**GUIDE FOR DEVELOPERS**](Guide-for-developers)
 
