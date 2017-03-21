@@ -1,4 +1,5 @@
 <a name="user_guide" />
+
 ## User guide
 
 SQL Runner is a zero-dependency binary and can be found at the following locations:
