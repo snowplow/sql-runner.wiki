@@ -18,6 +18,7 @@ $host unzip sql_runner_0.5.2_darwin_amd64.zip
 See the [User Guide](#user_quide) section below for more.
 
 <a name="user_guide" />
+
 ## User guide
 
 ### CLI Arguments
@@ -109,6 +110,7 @@ By contrast, in the example below, the three SQL files are executed in sequence.
 For the playbook template see: [config/config.yml.sample] [example-config]
 
 <a name="query_files" />
+
 ### Query files
 
 A query file contains one or more SQL statements. These are executed "raw" (i.e. not in a transaction) in series by SQL Runner. 
@@ -126,6 +128,7 @@ Note: If your query is a template that requires pre-processing, you must add `te
 ```
 
 <a name="templates" />
+
 ### Templates
 
 Templates are run through Golang's [text template processor] [go-text-template]. The template processor can access all _variables_ defined in the playbook.
