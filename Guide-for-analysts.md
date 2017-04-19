@@ -15,7 +15,7 @@ $host wget http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.5.2_darw
 $host unzip sql_runner_0.5.2_darwin_amd64.zip
 ```
 
-See the [User Guide](#user_quide) section below for more.
+See the [User Guide](#user_guide) section below for more.
 
 <a name="user_guide" />
 
