@@ -107,7 +107,7 @@ By contrast, in the example below, the three SQL files are executed in sequence.
         :file: c.sql
 ```
 
-For the playbook template see: [config/config.yml.sample] [example-config]
+For the playbook template see: [config/config.yml.sample][example-config]
 
 <a name="query_files" />
 
@@ -131,11 +131,11 @@ Note: If your query is a template that requires pre-processing, you must add `te
 
 ### Templates
 
-Templates are run through Golang's [text template processor] [go-text-template]. The template processor can access all _variables_ defined in the playbook.
+Templates are run through Golang's [text template processor][go-text-template]. The template processor can access all _variables_ defined in the playbook.
 
 The following custom functions are also supported:
 
-* `nowWithFormat [timeFormat]`: where `timeFormat` is a valid Golang [time format] [go-time-format]
+* `nowWithFormat [timeFormat]`: where `timeFormat` is a valid Golang [time format][go-time-format]
 * `systemEnv "ENV_VAR"`: where `ENV_VAR` is a key for a valid environment variable
 * `awsEnvCredentials`: supports passing credentials through environment variables, such as `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`
 * `awsProfileCredentials`: supports getting credentials from a credentials file, also used by boto/awscli
@@ -144,7 +144,7 @@ The following custom functions are also supported:
 
 >**Note**: All AWS functions output strings in the Redshift credentials format (`CREDENTIALS 'aws_access_key_id=%s;aws_secret_access_key=%s'`).
 
-For an example query file using templating see: [integration/resources/postgres-sql/good/3.sql] [example-query]
+For an example query file using templating see: [integration/resources/postgres-sql/good/3.sql][example-query]
 
 ### Failure modes
 
