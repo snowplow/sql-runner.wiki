@@ -7,7 +7,11 @@ Assuming git, **[Vagrant][vagrant-install]** and **[VirtualBox][virtualbox-insta
  host> cd sql-runner
  host> vagrant up && vagrant ssh
 guest> cd /opt/gopath/src/github.com/snowplow/sql-runner
-guest> godep go build -o sql-runner ./sql_runner/
+guest> sudo su
+guest> source ~/.profile
+guest> dep ensure
+guest> exit
+guest> go build -o sql-runner ./sql_runner/
 ```
 
 ### Testing
@@ -18,11 +22,13 @@ Assuming [Building](#building) complete:
   - `export TRAVIS_BUILD_DIR=/vagrant`
 2. Run the setup script for local development:
   - `./integration/setup_local.sh`
-3. Run the project test suite:
-  - `godep go test ./sql_runner/`
-4. Build SQL Runner:
-  - `godep go build -o sql-runner ./sql_runner/`
-5. Run the integration test suite:
+3. Ensure requisite packages are installed.
+  - `dep ensure`
+4. Run the project test suite:
+  - `go test ./sql_runner/`
+5. Build SQL Runner:
+  - `go build -o sql-runner ./sql_runner/`
+6. Run the integration test suite:
   - `./integration/run_tests.sh`
 
 ### Publishing
