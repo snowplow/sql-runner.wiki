@@ -32,10 +32,13 @@ There are several command line arguments that can be used:
 * `-consul`   : Optional argument which allows you to fetch playbooks and SQL files from a Consul server.
 * `-dryRun`   : Optional argument which allows you to run through your playbook without executing any SQL against your target(s)
 * `-runQuery` : Optional argument which allows you to run an individual query in the playbook and nothing else
+* `-showQueryOutput` : Optional argument which displays all query output in the console
+* `-fillTemplates` : Optional argument that will show all SQL templates with variables filled in
 * `-lock`     : Optional argument to create a lock on local or Consul to prevent concurrent runs; persists on failure
 * `-softLock` : Same as the above but will not persist on failure
 * `-checkLock` : Allows you to check whether a lock is present
 * `-deleteLock` : Allows you to delete a lock if present
+* `-consulOnlyForLock` : Will use Consul only for locking, and read playbooks locally
 
 #### More on Consul
 
@@ -107,7 +110,29 @@ By contrast, in the example below, the three SQL files are executed in sequence.
         :file: c.sql
 ```
 
-For the playbook template see: [config/config.yml.sample][example-config]
+Playbooks can be templated, and corresponding variables can be passed in with the `var` flag like this: `sql-runner -var host=value,username=value2,password=value3`.
+
+Here is the corresponding playbook template:
+```
+:targets:
+  - :name: "My Postgres database 1"
+    :type: postgres
+    :host: {{.host}}
+    :database: sql_runner_tests_1
+    :port: 5432
+    :username: {{.username}}
+    :password: {{.password}}
+    :ssl: false # SSL disabled by default
+:variables:
+  :test_schema: sql_runner_tests
+  :timeFormat: "2006_01_02"
+:steps:
+  - :name: Create schema and table
+    :queries:
+      - :name: Create schema and table
+        :file: postgres-sql/good/1.sql
+        :template: true
+```
 
 <a name="query_files" />
 
@@ -141,6 +166,7 @@ The following custom functions are also supported:
 * `awsProfileCredentials`: supports getting credentials from a credentials file, also used by boto/awscli
 * `awsEC2RoleCredentials`: supports getting role-based credentials, i.e. getting the automatically generated credentials in EC2 instances
 * `awsChainCredentials`: tries to get credentials from each of the three methods above in order, using the first one returned
+* `randomInt`: will return a random integer
 
 >**Note**: All AWS functions output strings in the Redshift credentials format (`CREDENTIALS 'aws_access_key_id=%s;aws_secret_access_key=%s'`).
 
@@ -153,6 +179,16 @@ If a statement fails in a query file, the query will terminate and report failur
 If a query fails, its sibling queries will continue running, but no further steps will run.
 
 Failures in one target do not affect other targets in any way.
+
+### Return codes
+
+```
+- 0 for no errors
+- 5 for target initialization errors
+- 6 for query errors
+- 7 for both types of error
+- 8 for no queries run
+```
 
 [example-config]: https://raw.githubusercontent.com/snowplow/sql-runner/master/config/config.yml.sample
 [example-query]: https://raw.githubusercontent.com/snowplow/sql-runner/master/integration/resources/postgres-sql/good/3.sql
