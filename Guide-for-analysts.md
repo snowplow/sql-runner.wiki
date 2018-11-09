@@ -189,6 +189,26 @@ Failures in one target do not affect other targets in any way.
 - 7 for both types of error
 - 8 for no queries run
 ```
+<a name="targets" />
+
+### Target configuration
+
+#### BigQuery
+
+To access a BigQuery project, sql-runner will need some Google credentials. These can be set up by creating a new service account in the GCP console, then providing its private key to the application via a `GOOGLE_APPLICATION_CREDENTIALS` environment variable - a detailed walkthrough of this process is available on the [GCP documentation website](https://cloud.google.com/docs/authentication/production#obtaining_and_providing_service_account_credentials_manually).
+
+After the credentials are set up, simply create a playbook with the following BigQuery-specific target configuration:
+
+```
+targets:
+  - name: "My BigQuery database"
+    type: bigquery
+    project: ADD HERE # Project ID as shown in the GCP console's front page
+steps:
+    ...
+```
+
+That's it - you're now ready to start running SQL against BigQuery!
 
 [example-config]: https://raw.githubusercontent.com/snowplow/sql-runner/master/config/config.yml.sample
 [example-query]: https://raw.githubusercontent.com/snowplow/sql-runner/master/integration/resources/postgres-sql/good/3.sql
