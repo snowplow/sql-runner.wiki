@@ -4,29 +4,33 @@
 
 SQL Runner is a zero-dependency binary and can be found at the following locations:
 
-* Linux: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.5.2_linux_amd64.zip
-* Windows: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.5.2_windows_amd64.zip
-* macOS: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.5.2_darwin_amd64.zip
+* Linux: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.0_linux_amd64.zip
+* Windows: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.0_windows_amd64.zip
+* macOS: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.0_darwin_amd64.zip
 
 Once downloaded, unzip it (Linux for example):
 
-`$ unzip sql_runner_0.5.2_linux_amd64.zip`
+`$ unzip sql_runner_0.9.0_linux_amd64.zip`
 
 Run it like so:
 
 ```
-./sql-runner -help
-sql-runner version: 0.5.2
+./sql-runner --help
+sql-runner version: 0.9.0
 Run playbooks of SQL scripts in series and parallel on Redshift and Postgres
 Usage:
   -checkLock string
     	Checks whether the lockfile already exists
   -consul string
     	The address of a consul server with playbooks and SQL files stored in KV pairs
+  -consulOnlyForLock
+    	Will read playbooks locally, but use Consul for locking.
   -deleteLock string
     	Will attempt to delete a lockfile if it exists
   -dryRun
     	Runs through a playbook without executing any of the SQL
+  -fillTemplates
+    	Will print all queries after templates are filled
   -fromStep string
     	Starts from a given step defined in your playbook
   -help
@@ -37,12 +41,14 @@ Usage:
     	Playbook of SQL scripts to execute
   -runQuery string
     	Will run a single query in the playbook
+  -showQueryOutput
+    	Will print all output from queries
   -softLock string
     	Optional argument, like '-lock' but the lockfile will be deleted even if the run fails
   -sqlroot string
     	Absolute path to SQL scripts. Use PLAYBOOK, BINARY and PLAYBOOK_CHILD for those respective paths (default "PLAYBOOK")
   -var value
-    	Variables to be passed to the playbook, in the key=value format (default map[])
+    	Variables to be passed to the playbook, in the key=value format
   -version
     	Shows the program version
 ```
