@@ -1,41 +1,46 @@
 ### Building
 
-Assuming git, **[Vagrant][vagrant-install]** and **[VirtualBox][virtualbox-install]** installed:
+Assuming [go][go-url], [docker][docker-url] and [docker-compose][docker-compose-url] are installed:
 
 ```bash
  host> git clone https://github.com/snowplow/sql-runner
  host> cd sql-runner
- host> vagrant up && vagrant ssh
-guest> cd /opt/gopath/src/github.com/snowplow/sql-runner
-guest> sudo su
-guest> source ~/.profile
-guest> dep ensure
-guest> exit
-guest> go build -o sql-runner ./sql_runner/
+ host> make setup-up    # Launches Consul + Postgres for testing
+ host> make             # Builds sql-runner binaries
+ host> make test        # Runs unit tests
+
+ # DISTRO specifies which binary you want to run integration tests with
+ host> DISTRO=darwin make integration
 ```
 
-### Testing
+_Note_: You will need to ensure that `~/go/bin` is on your PATH for `gox` to work - the underlying tool that we use for building the binaries.
 
-Assuming [Building](#building) complete:
+When you are done with testing simply execute `make setup-down` to terminate the docker-compose stack.
 
-1. Set the root dir of the project as an environment variable.  If you are building out of Vagrant:
-  - `export TRAVIS_BUILD_DIR=/vagrant`
-2. Run the setup script for local development:
-  - `./integration/setup_local.sh`
-3. Ensure requisite packages are installed.
-  - `dep ensure`
-4. Run the project test suite:
-  - `go test ./sql_runner/`
-5. Build SQL Runner:
-  - `go build -o sql-runner ./sql_runner/`
-6. Run the integration test suite:
-  - `./integration/run_tests.sh`
+To reset the testing resources execute `make setup-reset` which will rebuild the docker containers.  This can be useful if the state of these systems gets out of sync with what the tests expect.
+
+To remove all build files:
+
+```bash
+guest> make clean
+```
+
+To format the golang code in the source directory:
+
+```bash
+guest> make format
+```
+
+**Note:** Always run `make format` before submitting any code.
+
+**Note:** The `make test` command also generates a code coverage file which can be found at `build/coverage/coverage.html`.
 
 ### Publishing
 
 This is handled through CI/CD on Travis.
 
-[vagrant-install]: http://docs.vagrantup.com/v2/installation/index.html
-[virtualbox-install]: https://www.virtualbox.org/wiki/Downloads
+[go-url]: https://golang.org/doc/install
+[docker-url]: https://docs.docker.com/get-docker/
+[docker-compose-url]: https://docs.docker.com/compose/install/
 
 [travis]: https://travis-ci.org/snowplow/sql-runner
