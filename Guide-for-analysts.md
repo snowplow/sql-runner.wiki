@@ -1,6 +1,6 @@
 ## User Quickstart
 
-Assuming you are running on **64bit**:
+From your terminal:
 
 ```bash
 # Linux
@@ -15,7 +15,10 @@ $host wget http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.1_darw
 $host unzip sql_runner_0.9.1_darwin_amd64.zip
 ```
 
-See the [User Guide](#user_guide) section below for more.
+Or download in your browser:
+- Linux: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.1_linux_amd64.zip
+- Windows: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.1_windows_amd64.zip
+- macOS: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.1_darwin_amd64.zip
 
 <a name="user_guide" />
 
