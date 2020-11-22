@@ -16,9 +16,9 @@ $host unzip sql_runner_0.9.1_darwin_amd64.zip
 ```
 
 Or download in your browser:
-- Linux: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.1_linux_amd64.zip (SHA1 Checksum)[http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.1_linux_amd64.zip.sha1]
-- Windows: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.1_windows_amd64.zip (SHA1 Checksum)[http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.1_windows_amd64.zip.sha1]
-- macOS: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.1_darwin_amd64.zip (SHA1 Checksum)[http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.1_darwin_amd64.zip.sha1]
+- Linux: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.1_linux_amd64.zip ([SHA1 Checksum](http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.1_linux_amd64.zip.sha1))
+- Windows: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.1_windows_amd64.zip ([SHA1 Checksum](http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.1_windows_amd64.zip.sha1))
+- macOS: http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.1_darwin_amd64.zip ([SHA1 Checksum](http://dl.bintray.com/snowplow/snowplow-generic/sql_runner_0.9.1_darwin_amd64.zip.sha1))
 
 <a name="user_guide" />
 
